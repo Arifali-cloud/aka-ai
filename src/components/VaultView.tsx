@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   BookOpen,
   CalendarDays,
+  Download,
   HelpCircle,
   Layers,
   ListChecks,
@@ -13,6 +14,7 @@ import {
 import { Language, VaultItem } from '../types';
 import { UI_COPY } from '../i18n';
 import { ResponseCard } from './ResponseCard';
+import { downloadOfflineStudyPack } from '../utils/offlinePack';
 
 type VaultFilter = 'all' | 'flashcards' | 'quiz' | 'scanner' | 'roadmap';
 
@@ -24,6 +26,7 @@ interface VaultViewProps {
   onUpdateItem: (updated: VaultItem) => void;
   onExplainSimpler: (item: VaultItem) => void;
   onTranslateUrdu: (item: VaultItem) => void;
+  onPackDownloaded?: (filename: string) => void;
 }
 
 export const VaultView: React.FC<VaultViewProps> = ({
@@ -34,6 +37,7 @@ export const VaultView: React.FC<VaultViewProps> = ({
   onUpdateItem,
   onExplainSimpler,
   onTranslateUrdu,
+  onPackDownloaded,
 }) => {
   const copy = UI_COPY[language];
   const [filter, setFilter] = useState<VaultFilter>('all');
@@ -87,6 +91,7 @@ export const VaultView: React.FC<VaultViewProps> = ({
           onSaveToVault={() => undefined}
           onExplainSimpler={() => onExplainSimpler(selectedItem)}
           onTranslateUrdu={() => onTranslateUrdu(selectedItem)}
+          onPackDownloaded={onPackDownloaded}
           initialMasteredIds={selectedItem.masteredCardIds}
           initialCheckedIds={selectedItem.completedChecklistIds}
           initialRoadmapDone={selectedItem.completedRoadmapTasks}
@@ -256,13 +261,27 @@ export const VaultView: React.FC<VaultViewProps> = ({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setSelectedId(item.id)}
-                className="w-full py-2.5 rounded-2xl text-xs font-extrabold text-emerald-800 bg-[#ECFDF5] hover:bg-emerald-500 hover:text-white border border-emerald-200 transition-all cursor-pointer"
-              >
-                Open Offline Pack →
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedId(item.id)}
+                  className="flex-1 py-2.5 rounded-2xl text-xs font-extrabold text-emerald-800 bg-[#ECFDF5] hover:bg-emerald-500 hover:text-white border border-emerald-200 transition-all cursor-pointer"
+                >
+                  Open Offline Pack →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const file = downloadOfflineStudyPack(item, item.language || language);
+                    onPackDownloaded?.(file);
+                  }}
+                  title={copy.downloadOfflinePack}
+                  className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-all cursor-pointer shrink-0"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>.html</span>
+                </button>
+              </div>
             </div>
           ))}
         </div>

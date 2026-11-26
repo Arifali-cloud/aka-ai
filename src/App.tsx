@@ -401,6 +401,9 @@ export function App() {
                 onExplainSimpler={() => handleTransformActive('home', 'simpler')}
                 onTranslateUrdu={() => handleTransformActive('home', 'urdu')}
                 onOpenApiKeyModal={() => setApiKeyModalOpen(true)}
+                onPackDownloaded={(file) =>
+                  showToast(`Downloaded ${file} & saved offline!`)
+                }
               />
             )}
           </div>
@@ -486,6 +489,9 @@ export function App() {
                 onExplainSimpler={() => handleTransformActive('study', 'simpler')}
                 onTranslateUrdu={() => handleTransformActive('study', 'urdu')}
                 onOpenApiKeyModal={() => setApiKeyModalOpen(true)}
+                onPackDownloaded={(file) =>
+                  showToast(`Downloaded ${file} & saved offline!`)
+                }
               />
             )}
           </div>
@@ -573,6 +579,9 @@ export function App() {
                 onExplainSimpler={() => handleTransformActive('scanner', 'simpler')}
                 onTranslateUrdu={() => handleTransformActive('scanner', 'urdu')}
                 onOpenApiKeyModal={() => setApiKeyModalOpen(true)}
+                onPackDownloaded={(file) =>
+                  showToast(`Downloaded ${file} & saved offline!`)
+                }
               />
             )}
           </div>
@@ -595,6 +604,7 @@ export function App() {
             }}
             onExplainSimpler={(item) => handleTransformVaultItem(item, 'simpler')}
             onTranslateUrdu={(item) => handleTransformVaultItem(item, 'urdu')}
+            onPackDownloaded={(file) => showToast(`Downloaded ${file} for offline review!`)}
           />
         )}
       </main>

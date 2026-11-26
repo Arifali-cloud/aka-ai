@@ -5,6 +5,7 @@ import {
   BookmarkCheck,
   CalendarDays,
   CheckCircle2,
+  Download,
   Languages,
   Layers,
   ListChecks,
@@ -20,6 +21,7 @@ import { Language, MultiAgentResult } from '../types';
 import { UI_COPY } from '../i18n';
 import { MascotAvatar } from './MascotAvatar';
 import { speakText, stopSpeech } from '../utils/speech';
+import { downloadOfflineStudyPack } from '../utils/offlinePack';
 import {
   FlashcardDeck,
   PracticeQuiz,
@@ -38,6 +40,7 @@ interface ResponseCardProps {
   onExplainSimpler: () => void;
   onTranslateUrdu: () => void;
   onOpenApiKeyModal?: () => void;
+  onPackDownloaded?: (filename: string) => void;
   initialMasteredIds?: string[];
   initialCheckedIds?: string[];
   initialRoadmapDone?: string[];
@@ -57,6 +60,7 @@ export const ResponseCard: React.FC<ResponseCardProps> = ({
   onExplainSimpler,
   onTranslateUrdu,
   onOpenApiKeyModal,
+  onPackDownloaded,
   initialMasteredIds,
   initialCheckedIds,
   initialRoadmapDone,
@@ -270,6 +274,20 @@ export const ResponseCard: React.FC<ResponseCardProps> = ({
               <Languages className="w-3.5 h-3.5 text-emerald-600" />
             )}
             <span>{copy.translateUrdu}</span>
+          </button>
+
+          {/* Download Offline Study Pack (.html) + Keep Saved in Vault */}
+          <button
+            type="button"
+            onClick={() => {
+              onSaveToVault(result);
+              const file = downloadOfflineStudyPack(result, displayLang);
+              onPackDownloaded?.(file);
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold text-indigo-900 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-all cursor-pointer"
+          >
+            <Download className="w-4 h-4 text-indigo-600" />
+            <span>{copy.downloadOfflinePack}</span>
           </button>
 
           {/* Save to Vault */}

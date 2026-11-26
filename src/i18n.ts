@@ -27,6 +27,7 @@ export interface UIStrings {
   pipelineSubtitle: string;
   saveToVault: string;
   savedInVault: string;
+  downloadOfflinePack: string;
   listen: string;
   stopListening: string;
   explainSimpler: string;
@@ -75,6 +76,7 @@ export const UI_COPY: Record<Language, UIStrings> = {
     pipelineSubtitle: 'Transparent multi-agent workflow powered by Gemini Flash Lite',
     saveToVault: 'Save to Vault',
     savedInVault: 'Saved Offline',
+    downloadOfflinePack: 'Download Offline Study Pack',
     listen: 'Listen',
     stopListening: 'Stop Audio',
     explainSimpler: 'Explain Even Simpler',
@@ -124,6 +126,7 @@ export const UI_COPY: Record<Language, UIStrings> = {
     pipelineSubtitle: 'Gemini Flash Lite سے چلنے والا شفاف ملٹی ایجنٹ نظام',
     saveToVault: 'والٹ میں محفوظ کریں',
     savedInVault: 'آف لائن محفوظ',
+    downloadOfflinePack: 'آف لائن اسٹڈی پیک ڈاؤن لوڈ کریں',
     listen: 'سنیں',
     stopListening: 'آواز بند کریں',
     explainSimpler: 'مزید آسان سمجھائیں',
@@ -173,6 +176,7 @@ export const UI_COPY: Record<Language, UIStrings> = {
     pipelineSubtitle: 'Gemini Flash Lite par chalne wala transparent multi-agent workflow',
     saveToVault: 'Vault Mein Save Karein',
     savedInVault: 'Offline Saved',
+    downloadOfflinePack: 'Download Offline Study Pack',
     listen: 'Sunein (Audio)',
     stopListening: 'Audio Band',
     explainSimpler: 'Aur Asaan Samjhayein',
