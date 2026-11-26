@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --aka-canvas: #F7FAF9;
+    --aka-card: #FFFFFF;
+    --aka-border: #E2ECE8;
+    --aka-emerald: #10B981;
+    --aka-emerald-hover: #059669;
+    --aka-mint: #ECFDF5;
+    --aka-indigo: #4F46E5;
+    --aka-coral: #F43F5E;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #F7FAF9;
+    color: #0F172A;
+    margin: 0;
+  }
+
+  .font-urdu {
+    font-family: 'Noto Nastaliq Urdu', 'Plus Jakarta Sans', serif;
+    line-height: 2.15;
+  }
+}
+
+/* 3D Flip Card Helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle Pulse for Active Pipeline Step */
+@keyframes aka-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.animate-aka-pulse {
+  animation: aka-pulse-ring 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Print Stylesheet for Action Cards & Draft Letters */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+}
