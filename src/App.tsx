@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   BookOpenCheck,
   FileWarning,
@@ -62,6 +62,9 @@ export function App() {
   const [toast, setToast] = useState<string | null>(null);
   const [apiErrorBanner, setApiErrorBanner] = useState<string | null>(null);
   const [apiKeyModalOpen, setApiKeyModalOpen] = useState(false);
+  const [autoClearOnRun, setAutoClearOnRun] = useState(false);
+  const autoClearRef = useRef(false);
+  autoClearRef.current = autoClearOnRun;
 
   useEffect(() => {
     saveVaultItems(vaultItems);
@@ -136,6 +139,7 @@ export function App() {
       ...prev,
       isRunning: false,
       result,
+      prompt: autoClearRef.current ? '' : prev.prompt,
     }));
   };
 
@@ -350,6 +354,8 @@ export function App() {
                   ? copy.promptPlaceholderAcademy
                   : copy.promptPlaceholderNextgen
               }
+              autoClearOnRun={autoClearOnRun}
+              onAutoClearChange={setAutoClearOnRun}
             />
 
             {/* Quick-Start Chips for Pakistani Students & Everyday Users */}
@@ -469,6 +475,8 @@ export function App() {
               placeholder="Paste your lecture notes, chapter text, or upload a textbook photo to generate Summary + Flip-Cards + 5-Q Quiz + 30-Day Roadmap..."
               submitLabel="Build Complete Study Pack"
               accentHint="Generates 4 deliverables: Simple Summary • Flip-Flashcards • 5-Q Quiz • 30-Day Roadmap"
+              autoClearOnRun={autoClearOnRun}
+              onAutoClearChange={setAutoClearOnRun}
             />
 
             {studyState.pipeline && (
@@ -558,6 +566,8 @@ export function App() {
                 placeholder="Upload a photo of a utility bill, scholarship/admission form, appliance label, or circuit diagram — or paste the details here..."
                 submitLabel="Scan & Build Action Plan"
                 accentHint="Extracts Key Figures • Flags Mistakes & Safety Hazards • Builds Checklist + Printable Draft Letter"
+                autoClearOnRun={autoClearOnRun}
+                onAutoClearChange={setAutoClearOnRun}
               />
             </div>
 

@@ -23,6 +23,8 @@ interface PromptComposerProps {
   placeholder: string;
   submitLabel?: string;
   accentHint?: string;
+  autoClearOnRun?: boolean;
+  onAutoClearChange?: (enabled: boolean) => void;
 }
 
 export const PromptComposer: React.FC<PromptComposerProps> = ({
@@ -36,6 +38,8 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
   placeholder,
   submitLabel,
   accentHint,
+  autoClearOnRun = false,
+  onAutoClearChange,
 }) => {
   const copy = UI_COPY[language];
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -122,6 +126,46 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
           language === 'ur' ? 'font-urdu text-right' : ''
         }`}
       />
+
+      {/* Compact Clear & Auto-clear Controls */}
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+        {onAutoClearChange ? (
+          <button
+            type="button"
+            role="switch"
+            aria-checked={autoClearOnRun}
+            onClick={() => onAutoClearChange(!autoClearOnRun)}
+            className="inline-flex items-center gap-2 text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer select-none"
+          >
+            <span
+              className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors ${
+                autoClearOnRun ? 'bg-[#10B981]' : 'bg-slate-200'
+              }`}
+            >
+              <span
+                className={`inline-block h-3 w-3 transform rounded-full bg-white shadow-xs transition-transform ${
+                  autoClearOnRun ? 'translate-x-3.5' : 'translate-x-0.5'
+                }`}
+              />
+            </span>
+            <span>Auto-clear on run</span>
+          </button>
+        ) : (
+          <span />
+        )}
+
+        {value.length > 0 && (
+          <button
+            type="button"
+            onClick={() => onChange('')}
+            aria-label="Clear prompt text"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-600 hover:text-rose-700 bg-[#F7FAF9] hover:bg-rose-50 border border-[#E2ECE8] hover:border-rose-200 transition-colors cursor-pointer"
+          >
+            <X className="w-3 h-3" />
+            <span>Clear</span>
+          </button>
+        )}
+      </div>
 
       {/* Uploaded Image Preview */}
       {image && (
