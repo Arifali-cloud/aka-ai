@@ -20,7 +20,7 @@ import {
 import { Language, MultiAgentResult } from '../types';
 import { UI_COPY } from '../i18n';
 import { MascotAvatar } from './MascotAvatar';
-import { speakText, stopSpeech } from '../utils/speech';
+import { buildResponseSpeechText, speakText, stopSpeech } from '../utils/speech';
 import { downloadOfflineStudyPack } from '../utils/offlinePack';
 import {
   FlashcardDeck,
@@ -69,6 +69,7 @@ export const ResponseCard: React.FC<ResponseCardProps> = ({
   const displayLang = result.language || uiLanguage;
   const copy = UI_COPY[uiLanguage];
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [speechNotice, setSpeechNotice] = useState<string | null>(null);
 
   const hasFlashcards = result.agent3.flashcards.length > 0;
   const hasQuiz = result.agent3.quiz.length > 0;
@@ -86,10 +87,22 @@ export const ResponseCard: React.FC<ResponseCardProps> = ({
 
   useEffect(() => {
     setActiveTab(result.sourceModule === 'scanner' && hasAction ? 'action' : 'summary');
+  }, [result.id, result.sourceModule, hasAction]);
+
+  // Cleanly stop & reset speech whenever the result, language, translated text, or transform state changes
+  useEffect(() => {
     stopSpeech();
     setIsSpeaking(false);
+    setSpeechNotice(null);
     return () => stopSpeech();
-  }, [result.id, result.sourceModule, hasAction]);
+  }, [
+    result.id,
+    result.language,
+    result.agent3.title,
+    result.agent3.simpleSummary,
+    result.agent4.plainLanguageSummary,
+    isTransforming,
+  ]);
 
   const handleToggleSpeech = () => {
     if (isSpeaking) {
@@ -97,11 +110,12 @@ export const ResponseCard: React.FC<ResponseCardProps> = ({
       setIsSpeaking(false);
       return;
     }
-    const script =
-      result.agent4.voiceReadyScript ||
-      result.agent4.plainLanguageSummary ||
-      result.agent3.simpleSummary;
-    const started = speakText(script, displayLang, () => setIsSpeaking(false));
+    setSpeechNotice(null);
+    const fullText = buildResponseSpeechText(result, displayLang);
+    const started = speakText(fullText, displayLang, {
+      onEnd: () => setIsSpeaking(false),
+      onNotice: (msg) => setSpeechNotice(msg),
+    });
     setIsSpeaking(started);
   };
 
@@ -327,6 +341,23 @@ export const ResponseCard: React.FC<ResponseCardProps> = ({
             </button>
           )}
         </div>
+
+        {speechNotice && (
+          <div
+            dir="ltr"
+            role="status"
+            className="mt-3 flex items-start justify-between gap-2 rounded-2xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-950 no-print"
+          >
+            <span className="leading-relaxed">{speechNotice}</span>
+            <button
+              type="button"
+              onClick={() => setSpeechNotice(null)}
+              className="text-[11px] font-bold text-amber-800 hover:underline shrink-0 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Deliverable Switcher Tabs */}
